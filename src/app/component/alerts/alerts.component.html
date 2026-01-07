@@ -30,7 +30,11 @@
 
     <!-- TABLE CARD -->
     <div class="alerts-table-card">
-      <table mat-table [dataSource]="dataSource" class="alerts-table">
+      <table
+        mat-table
+        [dataSource]="dataSource"
+        class="alerts-table mat-elevation-z1"
+      >
         <!-- TIME -->
         <ng-container matColumnDef="time">
           <th mat-header-cell *matHeaderCellDef>TIME</th>

@@ -96,7 +96,6 @@ select.filter-input {
   background-position: right 12px center;
 }
 
-/* ================= TABLE CARD ================= */
 .inner-card {
   background: #ffffff;
   border-radius: 12px;
@@ -104,9 +103,9 @@ select.filter-input {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
 
-/* ================= TABLE ================= */
 .yms-table {
   width: 100%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
 
 .yms-table th {
@@ -142,7 +141,6 @@ select.filter-input {
   color: #94a3b8;
 }
 
-/* ================= DASHBOARD BUTTONS ================= */
 .btn-primary-dashboard {
   background: linear-gradient(135deg, #0f766e, #22c1c3);
   color: #fff;
