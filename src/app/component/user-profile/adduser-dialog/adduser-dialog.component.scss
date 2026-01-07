@@ -1,0 +1,117 @@
+/* DIALOG CONTAINER */
+.custom-dialog {
+  width: 760px;
+  max-width: 95vw;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* HEADER */
+.dialog-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* BODY */
+.dialog-body {
+  padding: 22px 24px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* GRID LAYOUT (BEST FOR DIALOGS) */
+.dialog-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  row-gap: 18px;
+}
+
+/* FULL WIDTH FIELD */
+.dialog-form .full {
+  grid-column: 1 / -1;
+}
+
+/* MATERIAL FIELD */
+.dialog-field {
+  width: 100%;
+}
+
+/* MATERIAL HEIGHT FIX */
+.dialog-form .mat-mdc-form-field-flex {
+  height: 48px;
+}
+
+.dialog-form .mat-mdc-form-field-infix {
+  min-height: 48px;
+  padding: 0 12px !important;
+  display: flex;
+  align-items: center;
+}
+
+/* FOOTER */
+.dialog-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background: #ffffff;
+}
+
+/* ========================= */
+/* DASHBOARD STYLE BUTTONS */
+/* ========================= */
+
+.btn-primary-dashboard {
+  background: linear-gradient(135deg, #0f766e, #22c1c3);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  height: 44px;
+  padding: 0 22px;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.25);
+}
+
+.btn-primary-dashboard:disabled {
+  opacity: 0.6;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-outline-dashboard {
+  background: #ffffff;
+  color: #0f766e;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  height: 44px;
+  padding: 0 22px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .custom-dialog {
+    width: 100%;
+  }
+
+  .dialog-form {
+    grid-template-columns: 1fr;
+  }
+}

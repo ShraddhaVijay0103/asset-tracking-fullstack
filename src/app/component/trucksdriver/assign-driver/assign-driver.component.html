@@ -1,0 +1,59 @@
+<div class="custom-dialog">
+  <!-- HEADER -->
+  <div class="dialog-header">
+    <h3 class="dialog-title">Assign Driver</h3>
+  </div>
+
+  <!-- BODY -->
+  <div class="dialog-body">
+    <form [formGroup]="form" class="dialog-form">
+      <!-- TRUCK -->
+      <div class="form-group">
+        <label class="form-label">Truck</label>
+        <select class="dialog-input" formControlName="truck">
+          <option value="" disabled>Select truck</option>
+          <option *ngFor="let t of truckList" [value]="t.truckId">
+            {{ t.truckNumber }}
+          </option>
+        </select>
+      </div>
+
+      <!-- DRIVER -->
+      <div class="form-group">
+        <label class="form-label">Driver</label>
+        <select class="dialog-input" formControlName="driver">
+          <option value="" disabled>Select driver</option>
+          <option *ngFor="let d of driverList" [value]="d.driverName">
+            {{ d.driverName }}
+          </option>
+        </select>
+      </div>
+
+      <!-- SITE -->
+      <div class="form-group">
+        <label class="form-label">Site</label>
+        <select class="dialog-input" formControlName="site">
+          <option value="" disabled>Select site</option>
+          <option *ngFor="let s of siteList" [value]="s.siteId">
+            {{ s.name }}
+          </option>
+        </select>
+      </div>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="dialog-footer">
+    <button
+      class="btn-dashboard-primary"
+      (click)="save()"
+      [disabled]="form.invalid"
+    >
+      Save
+    </button>
+
+    <button class="btn-dashboard-outline" mat-dialog-close (click)="cancel()">
+      Cancel
+    </button>
+  </div>
+</div>

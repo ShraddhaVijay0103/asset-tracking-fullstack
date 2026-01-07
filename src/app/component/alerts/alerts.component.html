@@ -1,0 +1,79 @@
+<!-- TOP GREEN STRIP (SAME AS USERS SCREEN) -->
+<div class="header bg-gradient-primary"></div>
+
+<div class="gp-card">
+  <div class="gp-card1">
+    <!-- HEADER CARD -->
+    <div class="alerts-header-card">
+      <div class="alerts-header-flex">
+        <!-- LEFT -->
+        <div class="alerts-header-left">
+          <h2 class="alerts-title">Alerts Console</h2>
+          <p class="alerts-subtitle">
+            Central view of equipment, gate, and reader alerts.
+          </p>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="alerts-actions-wrap">
+          <div class="alerts-search">
+            <mat-icon>search</mat-icon>
+            <input
+              matInput
+              placeholder="Quick Search"
+              (input)="applyFilter($event)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="alerts-table-card">
+      <table mat-table [dataSource]="dataSource" class="alerts-table">
+        <!-- TIME -->
+        <ng-container matColumnDef="time">
+          <th mat-header-cell *matHeaderCellDef>TIME</th>
+          <td mat-cell *matCellDef="let e">{{ e.time }}</td>
+        </ng-container>
+
+        <!-- TYPE -->
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef>TYPE</th>
+          <td mat-cell *matCellDef="let e">{{ e.type }}</td>
+        </ng-container>
+
+        <!-- SEVERITY -->
+        <ng-container matColumnDef="severity">
+          <th mat-header-cell *matHeaderCellDef>SEVERITY</th>
+          <td mat-cell *matCellDef="let e">
+            <span class="severity-pill" [ngClass]="e.severity.toLowerCase()">
+              {{ e.severity }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- TRUCK -->
+        <ng-container matColumnDef="truckDriver">
+          <th mat-header-cell *matHeaderCellDef>TRUCK / DRIVER</th>
+          <td mat-cell *matCellDef="let e">{{ e.truckDriver || "-" }}</td>
+        </ng-container>
+
+        <!-- MESSAGE -->
+        <ng-container matColumnDef="message">
+          <th mat-header-cell *matHeaderCellDef>MESSAGE</th>
+          <td mat-cell *matCellDef="let e">{{ e.message }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+
+      <mat-paginator
+        [pageSize]="10"
+        [pageSizeOptions]="[5, 10, 20]"
+        showFirstLastButtons
+      ></mat-paginator>
+    </div>
+  </div>
+</div>

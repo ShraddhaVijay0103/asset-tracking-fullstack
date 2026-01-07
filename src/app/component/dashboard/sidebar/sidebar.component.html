@@ -1,0 +1,75 @@
+<div class="layout">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <!-- HEADER -->
+    <div class="sidebar-header">
+      <img
+        src="assets/img/theme/assesttracking.jpg"
+        alt="Asset Tracking Logo"
+        class="logo-img"
+      />
+      <span>Asset Tracking Platform</span>
+    </div>
+
+    <!-- NAV -->
+    <ul class="nav">
+      <li routerLink="/dashboard"><span class="icon">📊</span> Dashboard</li>
+      <li routerLink="/equipment"><span class="icon">🛠️</span> Equipment</li>
+      <li routerLink="/truck"><span class="icon">🚚</span> Truck & Driver</li>
+      <li routerLink="/gate"><span class="icon">🚧</span> Gate Processing</li>
+
+      <li class="section">OPERATIONS</li>
+
+      <li routerLink="/check">
+        <span class="icon">🔁</span> Check-In / Check-Out
+      </li>
+      <li routerLink="/alert"><span class="icon">🚨</span> Alerts</li>
+      <li routerLink="/User"><span class="icon">👥</span> Users</li>
+      <li><span class="icon">📄</span> Reports</li>
+      <li routerLink="/auth/login"><span class="icon">⏻</span> Logout</li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="footer-divider"></div>
+
+      <!-- <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <span class="dot">•</span>
+        <a href="#">Terms</a>
+      </div> -->
+
+      <div class="footer-meta">
+        <span class="version">v1.0.0</span>
+        <span class="copy">© {{ currentYear }} Asset Tracking</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="top-left"></div>
+
+      <div class="top-right">
+        <!-- SITE SELECT -->
+        <select class="site-select">
+          <option *ngFor="let s of sites" [value]="s.siteId">
+            {{ s.name }}
+          </option>
+        </select>
+
+        <span class="username"
+          ><b>{{ username }}</b></span
+        >
+        <span class="user-icon">👤</span>
+        <span class="menu">☰</span>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

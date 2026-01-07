@@ -1,0 +1,270 @@
+<div class="dashboard">
+  <!-- PAGE TITLE -->
+  <h2 class="page-title">Dashboard Overview</h2>
+
+  <!-- ================= TOP STATS ================= -->
+  <div class="stats-row">
+    <div class="stat-card red">
+      <h2>{{ summary.todayMissing }}</h2>
+      <p>Missing<br />Equipment Today</p>
+    </div>
+
+    <div class="stat-card orange">
+      <h2>{{ summary.thisWeekMissing }}</h2>
+      <p>Missing<br />This Week</p>
+    </div>
+
+    <div class="stat-card teal">
+      <h2>{{ summary.thisMonthMissing }}</h2>
+      <p>Missing<br />This Month</p>
+    </div>
+
+    <div class="stat-card blue">
+      <h2>{{ summary.longOverdue }}</h2>
+      <p>Long<br />Overdue (&gt;24h)</p>
+    </div>
+
+    <div class="stat-card green">
+      <h2>{{ summary.recentlyClearedToday }}</h2>
+      <p>Recently<br />Cleared Today</p>
+    </div>
+  </div>
+
+  <!-- ================= TOP PANELS ================= -->
+  <div class="top-panels">
+    <!-- LEFT : TRENDS -->
+    <div class="panel trends-panel">
+      <div class="panel-header">
+        <span>Missing Equipment Trends</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="trend-chart">
+        <svg viewBox="0 0 720 220" class="chart-svg" preserveAspectRatio="none">
+          <!-- Y GRID -->
+          <g class="grid">
+            <line x1="40" y1="40" x2="700" y2="40" />
+            <line x1="40" y1="80" x2="700" y2="80" />
+            <line x1="40" y1="120" x2="700" y2="120" />
+            <line x1="40" y1="160" x2="700" y2="160" />
+          </g>
+
+          <!-- Y LABELS -->
+          <g class="y-labels">
+            <text x="10" y="165">0</text>
+            <text x="10" y="125">5</text>
+            <text x="10" y="85">10</text>
+            <text x="10" y="45">15</text>
+            <text x="10" y="25">20</text>
+          </g>
+
+          <!-- AREA -->
+          <path
+            class="area"
+            d="
+        M40 160
+        L90 140
+        L140 125
+        L190 135
+        L240 115
+        L290 120
+        L340 115
+        L390 105
+        L440 110
+        L490 95
+        L540 80
+        L590 65
+        L640 85
+        L690 70
+        L700 75
+        L700 200
+        L40 200 Z
+      "
+          />
+
+          <!-- LINE -->
+          <path
+            class="line"
+            d="
+        M40 160
+        L90 140
+        L140 125
+        L190 135
+        L240 115
+        L290 120
+        L340 115
+        L390 105
+        L440 110
+        L490 95
+        L540 80
+        L590 65
+        L640 85
+        L690 70
+        L700 75
+      "
+          />
+
+          <!-- POINTS -->
+          <g class="points">
+            <circle cx="40" cy="160" r="3" />
+            <circle cx="90" cy="140" r="3" />
+            <circle cx="140" cy="125" r="3" />
+            <circle cx="190" cy="135" r="3" />
+            <circle cx="240" cy="115" r="3" />
+            <circle cx="290" cy="120" r="3" />
+            <circle cx="340" cy="115" r="3" />
+            <circle cx="390" cy="105" r="3" />
+            <circle cx="440" cy="110" r="3" />
+            <circle cx="490" cy="95" r="3" />
+            <circle cx="540" cy="80" r="3" />
+            <circle cx="590" cy="65" r="3" />
+            <circle cx="640" cy="85" r="3" />
+            <circle cx="690" cy="70" r="3" />
+            <circle cx="700" cy="75" r="3" />
+          </g>
+
+          <!-- X LABELS -->
+          <g class="x-labels">
+            <text x="40" y="210">Jan 10</text>
+            <text x="140" y="210">Jan 11</text>
+            <text x="240" y="210">Jan 11</text>
+            <text x="340" y="210">Jan 13</text>
+            <text x="440" y="210">Jan 16</text>
+            <text x="540" y="210">Jan 19</text>
+            <text x="660" y="210">Jan 23</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- RIGHT : HEATMAP -->
+    <div class="panel heatmap-panel">
+      <div class="panel-header">
+        <span>Missing Equipment</span>
+        <span class="arrow">›</span>
+      </div>
+
+      <div class="heat">📦 Today<span>7</span></div>
+
+      <div class="heat">📍 Dallas North<span>9</span></div>
+      <div class="heat">📍 Dallas South<span>10</span></div>
+    </div>
+
+    <!-- <div class="card-header">
+          <span></span>
+          <span class="arrow">›</span>
+        </div>
+
+        <div class="pill primary">📦 Today</div>
+        <div class="pill primary"> -->
+  </div>
+
+  <!-- ================= BOTTOM GRID ================= -->
+  <div class="bottom-grid">
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+      <div class="card quick-alerts">
+        <div class="card-header">
+          <span>Quick Alerts</span>
+          <span class="arrow">›</span>
+        </div>
+
+        <div class="alert high">
+          <strong>High Severity Alerts</strong>
+          <p>{{ high }} Equipment not returned for over 24 hours</p>
+        </div>
+
+        <div class="alert aging">
+          <strong>Aging Cases</strong>
+          <p>{{ serverity }} Items missing for more than 7 days</p>
+        </div>
+      </div>
+
+      <!-- <div class="card left-missing"></div> -->
+    </div>
+
+    <!-- RIGHT COLUMN : TABLE -->
+    <div class="right-column">
+      <div class="card table-card">
+        <div class="card-header between">
+          <span>Missing Equipment</span>
+          <button class="view-btn">View All</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+
+                <th>Truck</th>
+                <th>Driver</th>
+                <th>Yard</th>
+                <th>Type</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let row of missingEquipment">
+                <td class="bold">
+                  {{ row.item && row.item !== "N/A" ? row.item : "-" }}
+                </td>
+
+                <td>
+                  {{ row.truck && row.truck !== "N/A" ? row.truck : "-" }}
+                </td>
+
+                <td>
+                  {{ row.driver && row.driver !== "N/A" ? row.driver : "-" }}
+                </td>
+
+                <td>
+                  {{
+                    row.site_Name && row.site_Name !== "N/A"
+                      ? row.site_Name
+                      : "-"
+                  }}
+                </td>
+
+                <td>
+                  {{
+                    row.equipment_Name && row.equipment_Name !== "N/A"
+                      ? row.equipment_Name
+                      : "-"
+                  }}
+                </td>
+
+                <td>
+                  <ng-container
+                    *ngIf="row.status && row.status !== 'N/A'; else noStatus"
+                  >
+                    <span
+                      class="badge"
+                      [ngClass]="{
+                        open: row.status === 'Open',
+                        investigating: row.status === 'Recovered',
+                        Closed: row.status === 'closed',
+                        Investigation: row.status === 'Investigation'
+                      }"
+                    >
+                      {{ row.status }}
+                    </span>
+                  </ng-container>
+
+                  <ng-template #noStatus> - </ng-template>
+                </td>
+              </tr>
+
+              <!-- EMPTY STATE -->
+              <tr *ngIf="missingEquipment.length === 0">
+                <td colspan="7" style="text-align: center; padding: 20px">
+                  No missing equipment found
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

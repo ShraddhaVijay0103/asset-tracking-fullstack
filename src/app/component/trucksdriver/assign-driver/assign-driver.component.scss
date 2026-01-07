@@ -1,0 +1,146 @@
+/* ===============================
+   DIALOG CONTAINER
+================================ */
+.custom-dialog {
+  width: 460px;
+  max-width: calc(100vw - 64px);
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  font-family: Inter, Roboto, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ===============================
+   HEADER
+================================ */
+.dialog-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ===============================
+   BODY
+================================ */
+.dialog-body {
+  padding: 28px 32px;
+  box-sizing: border-box;
+}
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+}
+
+/* FORM GROUP */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* ===============================
+   INPUTS / SELECTS
+================================ */
+.dialog-input {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid #d1d5db;
+  padding: 0 18px;
+  font-size: 14px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.dialog-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+/* ===============================
+   FOOTER
+================================ */
+.dialog-footer {
+  padding: 18px 32px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ===============================
+   DASHBOARD BUTTONS
+================================ */
+.btn-dashboard-primary {
+  min-width: 120px;
+  height: 44px;
+  padding: 0 28px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0f766e, #22c1c3);
+  box-shadow: 0 10px 24px rgba(34, 193, 195, 0.35);
+  transition: all 0.2s ease;
+}
+
+.btn-dashboard-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(34, 193, 195, 0.45);
+}
+
+.btn-dashboard-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-dashboard-outline {
+  min-width: 120px;
+  height: 44px;
+  padding: 0 28px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #99f6e4;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f766e;
+  cursor: pointer;
+}
+
+.btn-dashboard-outline:hover {
+  background: #ecfeff;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 480px) {
+  .custom-dialog {
+    width: 100%;
+  }
+
+  .dialog-body,
+  .dialog-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

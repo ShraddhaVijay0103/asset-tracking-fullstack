@@ -1,0 +1,93 @@
+<div class="wf-card mt-3">
+  <div class="wf-header">
+    <h5 class="wf-title">Check-Out / Check-In Workflow</h5>
+    <p class="wf-sub">Select a truck to review equipment status</p>
+  </div>
+
+  <!-- TRUCK SELECTOR -->
+  <div class="truck-selector">
+    <button
+      *ngFor="let t of trucks"
+      (click)="selectTruck(t.truck.truckId)"
+      [class.active]="t.truck.truckId === selectedTruckId"
+    >
+      {{ t.truck.truckNumber }}
+    </button>
+  </div>
+
+  <!-- BODY -->
+  <div *ngIf="selectedTruck" class="wf-body">
+    <!-- LEFT: CHECK-OUT -->
+    <div class="wf-left">
+      <div class="wf-subcard">
+        <div class="wf-subtitle">Truck Check-Out</div>
+
+        <table class="table wf-table">
+          <thead>
+            <tr>
+              <th>Equipment</th>
+              <th class="text-center">Required</th>
+              <th class="text-center">Detected</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let e of checkoutTable">
+              <td>{{ e.equipment }}</td>
+              <td class="text-center">{{ e.required }}</td>
+              <td class="text-center">{{ e.detected }}</td>
+            </tr>
+
+            <tr *ngIf="checkoutTable.length === 0">
+              <td
+                colspan="3"
+                class="text-center py-3"
+                style="text-align: center"
+              >
+                No checkout data
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT: CHECK-IN -->
+    <div class="wf-right">
+      <div class="wf-subcard">
+        <div class="wf-subtitle">Truck Check-In</div>
+
+        <table class="table wf-table">
+          <thead>
+            <tr>
+              <th>Equipment</th>
+              <th class="text-end">Gate Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let e of checkinTable">
+              <td>{{ e.equipment }}</td>
+              <td class="text-end">
+                <span
+                  class="wf-status"
+                  [ngClass]="getGateStatusClass(e.gateStatus)"
+                >
+                  {{ e.gateStatus }}
+                </span>
+              </td>
+            </tr>
+
+            <tr *ngIf="checkinTable.length === 0">
+              <td
+                colspan="2"
+                class="text-center py-3"
+                style="text-align: center"
+              >
+                No check-in data
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,563 @@
+/* ================= PAGE ================= */
+.page {
+  background: #eef2f3;
+  padding: 28px;
+  font-family: "Inter", system-ui, sans-serif;
+}
+.console-header-strip {
+  height: 48px;
+  background: linear-gradient(135deg, #0f766e, #22c1c3);
+}
+.gp-card {
+  margin-top: -36px;
+  padding: 0 24px 24px;
+}
+
+.gp-card1 {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* ===============================
+   HEADER BAR
+================================ */
+
+.mat-mdc-header-cell {
+  background: #e2e8f08f !important;
+  color: #0f172a !important;
+  font-weight: 600;
+}
+
+.mat-mdc-header-row {
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.gp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  background: #ffffff;
+  padding: 18px 22px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+/* ================= CARD ================= */
+.card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* ================= HEADER ================= */
+.header {
+  background: #f7f9fa;
+  border-bottom: 1px solid #d9e1e5;
+  padding: 18px 22px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2f4f4f;
+}
+
+.header p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ================= FILTER BAR ================= */
+.filter-bar {
+  display: flex;
+  gap: 14px;
+}
+
+.filter-bar select {
+  padding: 9px 76px;
+  min-width: 160px;
+  border-radius: 6px;
+  border: 1px solid #cfd8dc;
+  font-size: 13px;
+  font-weight: 600;
+  background: #ffffff;
+}
+
+/* ================= TABLE ================= */
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background: #f3f6f8;
+  padding: 14px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  color: #111827;
+}
+
+.table td {
+  padding: 14px 12px;
+  border-top: 1px solid #e3eaee;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.row-click {
+  cursor: pointer;
+}
+
+.row-click:hover {
+  background: #eef6f7;
+}
+
+/* ================= PILLS ================= */
+.pill {
+  padding: 6px 14px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.teal {
+  background: #0f766e;
+}
+.green {
+  background: #4d7c0f;
+}
+.yellow {
+  background: #ca8a04;
+}
+.lime {
+  background: #65a30d;
+}
+
+/* ================= PAGINATION ================= */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.pagination button {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid #cfd8dc;
+  background: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pagination .active {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+/* ================= RIGHT DRAWER ================= */
+.drawer {
+  position: fixed;
+  right: 16px;
+  top: 70px;
+  width: 360px;
+  height: calc(100vh - 90px);
+  background: #ffffff;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.drawer-header {
+  background: linear-gradient(90deg, #0e4c5a, #1fb6c1);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.drawer-header button {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #ffffff;
+  font-size: 18px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.drawer-body {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* ================= INFO ROW ================= */
+.info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #f3f8f8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2f4f4f;
+}
+
+.info::before {
+  content: "✓";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.info span {
+  flex: 1;
+  color: #334e57;
+}
+
+.info b {
+  font-weight: 700;
+  color: #1f3f44;
+}
+
+/* ================= DRAWER ACTIONS ================= */
+.drawer-actions {
+  margin-top: 18px;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #e6f4f3;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.action::before {
+  content: "✓";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* ================= MODAL BACKDROP ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2000;
+}
+
+/* ================= MODAL (COMMON) ================= */
+.recover-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 446px;
+  height: 328px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  z-index: 2001;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= MODAL HEADER ================= */
+.recover-header {
+  padding: 21px 119px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f3f6f8;
+}
+
+/* ================= MODAL BODY ================= */
+.recover-body {
+  padding: 16px 18px;
+  flex: 1;
+}
+
+.recover-body label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #212121;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.recover-body textarea {
+  width: 374px;
+  height: 92px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #374151;
+  resize: none;
+}
+
+/* ================= MODAL ACTIONS ================= */
+.recover-actions {
+  padding: 12px 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn-cancel {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+}
+
+.btn-confirm {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ================= CLOSE CASE ================= */
+.close-header {
+  background: linear-gradient(90deg, #355c6b, #274754);
+  color: #ffffff;
+  padding: 14px 148px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px 8px 0 0;
+}
+
+.close-x {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.btn-close-case {
+  padding: 6px 18px;
+  border-radius: 6px;
+  border: none;
+  background: #d14343;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* ===============================
+   RESPONSIVE HELPERS
+================================ */
+
+/* -------- Tablets (<= 1024px) -------- */
+@media (max-width: 1024px) {
+  .page {
+    padding: 20px;
+  }
+
+  .gp-card {
+    padding: 0 16px 16px;
+  }
+
+  .gp-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .drawer {
+    width: 320px;
+  }
+}
+
+/* -------- Tablets & Small Screens (<= 768px) -------- */
+@media (max-width: 768px) {
+  .page {
+    padding: 16px;
+  }
+
+  .gp-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-bar select {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
+  .table {
+    overflow-x: auto;
+  }
+
+  .table table {
+    min-width: 720px;
+  }
+
+  .drawer {
+    right: 8px;
+    top: 64px;
+    height: calc(100vh - 72px);
+  }
+
+  .recover-modal {
+    width: 90%;
+    height: auto;
+  }
+
+  .recover-body textarea {
+    width: 100%;
+  }
+
+  .recover-header {
+    padding: 16px;
+    text-align: center;
+  }
+
+  .close-header {
+    padding: 14px 20px;
+  }
+}
+
+/* -------- Mobile (<= 480px) -------- */
+@media (max-width: 480px) {
+  .page {
+    padding: 12px;
+  }
+
+  .gp-card1 {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .header h2 {
+    font-size: 18px;
+  }
+
+  .header p {
+    font-size: 12px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .table table {
+    min-width: 640px;
+  }
+
+  .pill {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .pagination {
+    gap: 6px;
+  }
+
+  .pagination button {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .drawer {
+    width: 100%;
+    right: 0;
+    top: 60px;
+    height: calc(100vh - 60px);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .drawer-header h3 {
+    font-size: 14px;
+  }
+
+  .info {
+    font-size: 12px;
+  }
+
+  .action {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .btn-confirm,
+  .btn-cancel {
+    width: 100%;
+  }
+
+  .recover-actions {
+    flex-direction: column;
+  }
+}

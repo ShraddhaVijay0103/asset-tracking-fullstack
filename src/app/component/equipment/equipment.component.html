@@ -1,0 +1,223 @@
+<div class="page">
+  <!-- HEADER -->
+
+  <div class="card header">
+    <div>
+      <h2>Missing Equipment</h2>
+      <p>Track and manage missing equipment across sites</p>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="card filter-bar">
+    <select [(ngModel)]="filters.status">
+      <option value="">Status</option>
+      <option value="Open">Open</option>
+      <option value="Investigation">Investigation</option>
+      <option value="Closed">Closed</option>
+    </select>
+
+    <select [(ngModel)]="filters.severity">
+      <option value="">Severity</option>
+      <option value="Low">Low</option>
+      <option value="Critical">Critical</option>
+      <option value="High">High</option>
+    </select>
+
+    <!-- <input type="date" [(ngModel)]="filters.fromDate" />
+    <input type="date" [(ngModel)]="filters.toDate" /> -->
+
+    <select [(ngModel)]="filters.site">
+      <option value="">Site</option>
+      <option *ngFor="let s of sites" [value]="s">{{ s }}</option>
+    </select>
+
+    <button class="btn-confirm" (click)="applyFilters()">Apply</button>
+    <button class="btn-confirm" (click)="resetFilters()">Reset</button>
+  </div>
+
+  <!-- TABLE -->
+  <mat-card class="table-card">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z1">
+      <!-- Equipment -->
+      <ng-container matColumnDef="equipment">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Equipment</th>
+        <td mat-cell *matCellDef="let row">
+          {{
+            row.equipment_Name && row.equipment_Name !== "N/A"
+              ? row.equipment_Name
+              : "-"
+          }}
+        </td>
+      </ng-container>
+
+      <!-- Truck -->
+      <ng-container matColumnDef="truck">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Truck</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.truck && row.truck !== "N/A" ? row.truck : "-" }}
+        </td>
+      </ng-container>
+
+      <!-- Driver -->
+      <ng-container matColumnDef="driver">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Driver</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.driver && row.driver !== "N/A" ? row.driver : "-" }}
+        </td>
+      </ng-container>
+
+      <!-- Site -->
+      <ng-container matColumnDef="site">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Site</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.site_Name && row.site_Name !== "N/A" ? row.site_Name : "-" }}
+        </td>
+      </ng-container>
+
+      <!-- Status -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let row">
+          <ng-container
+            *ngIf="row.status && row.status !== 'N/A'; else noStatus"
+          >
+            <mat-chip
+              [ngClass]="{
+                open: row.status === 'Open',
+                investigating: row.status === 'Investigating',
+                closed: row.status === 'Closed'
+              }"
+            >
+              {{ row.status }}
+            </mat-chip>
+          </ng-container>
+
+          <ng-template #noStatus> - </ng-template>
+        </td>
+      </ng-container>
+
+      <!-- Severity -->
+      <ng-container matColumnDef="severity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Severity</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.severity && row.severity !== "N/A" ? row.severity : "-" }}
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        (click)="openDrawer(row)"
+        class="row-click"
+      ></tr>
+    </table>
+
+    <!-- PAGINATION -->
+    <mat-paginator
+      [pageSize]="10"
+      [pageSizeOptions]="[5, 10, 20]"
+      showFirstLastButtons
+    ></mat-paginator>
+  </mat-card>
+
+  <!-- RIGHT DRAWER -->
+  <div class="drawer" *ngIf="selectedRow">
+    <div class="drawer-header">
+      <h3>{{ selectedRow.equipment }}</h3>
+      <button (click)="closeDrawer()">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="info">
+        <span>Truck</span><b>{{ selectedRow.truck }}</b>
+      </div>
+      <div class="info">
+        <span>Driver</span><b>{{ selectedRow.driver }}</b>
+      </div>
+      <div class="info">
+        <span>Site</span><b>{{ selectedRow.site_Name }}</b>
+      </div>
+      <div class="info">
+        <span>Last Seen</span>
+        <b>{{ selectedRow.lastSeen | date : "dd MMM yyyy" }}</b>
+      </div>
+
+      <div class="drawer-actions">
+        <div class="action">Opened Report</div>
+
+        <!-- INVESTIGATION -->
+        <div class="action" (click)="openInvestigationModal()">
+          Investigation in Progress
+        </div>
+
+        <!-- RECOVER -->
+        <div class="action" (click)="openRecoverModal()">
+          Marked as Recovered
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKDROP (COMMON) -->
+  <div
+    class="modal-backdrop"
+    *ngIf="showInvestigationModal || showRecoverModal || showCloseCaseModal"
+  ></div>
+
+  <!-- INVESTIGATION MODAL -->
+  <div class="recover-modal" *ngIf="showInvestigationModal">
+    <div class="recover-header">Investigation in Progress</div>
+
+    <div class="recover-body">
+      <label>Add investigation notes...</label>
+      <textarea rows="4" [(ngModel)]="investigationNotes"></textarea>
+    </div>
+
+    <div class="recover-actions">
+      <button class="btn-cancel" (click)="closeInvestigationModal()">
+        Cancel
+      </button>
+      <button class="btn-confirm" (click)="confirmInvestigation()">
+        Confirm
+      </button>
+    </div>
+  </div>
+
+  <!-- RECOVER MODAL -->
+  <div class="recover-modal" *ngIf="showRecoverModal">
+    <div class="recover-header">Mark as Recovered</div>
+
+    <div class="recover-body">
+      <label>Add recovery notes...</label>
+      <textarea rows="4" [(ngModel)]="recoveryNotes"></textarea>
+    </div>
+
+    <div class="recover-actions">
+      <button class="btn-cancel" (click)="closeRecoverModal()">Cancel</button>
+      <button class="btn-confirm" (click)="confirmRecovered()">Confirm</button>
+    </div>
+  </div>
+
+  <!-- CLOSE CASE MODAL -->
+  <div class="recover-modal close-case" *ngIf="showCloseCaseModal">
+    <div class="close-header" style="text-align: center">
+      Close Missing Case
+      <!-- <button class="close-x" (click)="closeCloseCaseModal()">✕</button> -->
+    </div>
+
+    <div class="recover-body">
+      <label><b>Add closure notes...</b></label>
+      <textarea rows="4" [(ngModel)]="closeCaseNotes"></textarea>
+    </div>
+
+    <div class="recover-actions">
+      <button class="btn-cancel" (click)="closeCloseCaseModal()">Cancel</button>
+      <button class="btn-close-case" (click)="confirmCloseCase()">
+        Close Case
+      </button>
+    </div>
+  </div>
+</div>

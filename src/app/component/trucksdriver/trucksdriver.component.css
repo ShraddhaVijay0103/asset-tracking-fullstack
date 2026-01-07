@@ -1,0 +1,229 @@
+/* ===============================
+   GRADIENT HEADER (DASHBOARD)
+================================ */
+.bg-gradient-primary {
+  height: 72px;
+  background: linear-gradient(90deg, #1f7a83, #2d9c9c);
+}
+
+/* ===============================
+   PAGE WRAPPER
+================================ */
+.gp-card {
+  margin-top: -36px;
+  padding: 0 24px 24px;
+}
+
+.gp-card1 {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* ===============================
+   HEADER BAR
+================================ */
+.gp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  background: #ffffff;
+  padding: 18px 22px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* ===============================
+   SEARCH (DASHBOARD STYLE)
+================================ */
+.quick-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: #f1f5f9;
+  padding: 10px 16px;
+  border-radius: 999px;
+  min-width: 280px;
+}
+
+.quick-search mat-icon {
+  color: #64748b;
+  font-size: 20px;
+}
+
+.quick-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 14px;
+  font-family: Inter, Roboto, Arial, sans-serif;
+}
+
+/* ===============================
+   HEADER ACTION BUTTONS
+================================ */
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* DASHBOARD PRIMARY BUTTON */
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  height: 44px;
+  padding: 0 22px;
+
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+
+  font-family: Inter, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+
+  background: linear-gradient(90deg, #1f7a83, #2d9c9c);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+
+  transition: all 0.2s ease;
+}
+
+.primary-btn mat-icon {
+  font-size: 18px;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+/* ===============================
+   TABLE CARD
+================================ */
+.sub-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.sub-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+/* ===============================
+   TABLE WRAPPER
+================================ */
+.mat-table-wrapper {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow-x: auto;
+}
+
+/* ===============================
+   MATERIAL TABLE (MDC FIXED)
+================================ */
+.gp-table {
+  width: 100%;
+  font-family: Inter, Roboto, Arial, sans-serif;
+}
+
+/* HEADER */
+.gp-table .mat-mdc-header-cell {
+  background: #f8fafc;
+  color: #000;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* HEADER ROW */
+.gp-table .mat-mdc-header-row {
+  height: 48px;
+}
+
+/* BODY */
+.gp-table .mat-mdc-cell {
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0f172a;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* ROW HOVER */
+.gp-table .mat-mdc-row:hover {
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+/* REMOVE LAST BORDER */
+.gp-table .mat-mdc-row:last-child .mat-mdc-cell {
+  border-bottom: none;
+}
+
+/* SORT ICON */
+.gp-table .mat-sort-header-arrow {
+  color: #64748b;
+}
+
+/* ===============================
+   EMPTY STATE
+================================ */
+.no-rows {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ===============================
+   PAGINATOR (MDC)
+================================ */
+.mat-mdc-paginator {
+  border-top: 1px solid #e5e7eb;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: Inter, Roboto, Arial, sans-serif;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .gp-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-actions {
+    justify-content: flex-end;
+  }
+
+  .quick-search {
+    width: 100%;
+  }
+}
