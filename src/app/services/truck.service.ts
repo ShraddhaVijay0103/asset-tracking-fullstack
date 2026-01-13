@@ -16,8 +16,8 @@ export class TruckService {
   put(body: any, id: number) {
     return this.http.put(`${this.apiUrl}/Trucks/${id}/assign`, body);
   }
-  getLTruckList() {
-    return this.http.get(this.apiUrl + '/Trucks');
+  getTruckList(siteId: any) {
+    return this.http.get(`${this.apiUrl}/Trucks/site/${siteId}`);
   }
 
   getLTruckDropdownList() {

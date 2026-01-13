@@ -53,7 +53,12 @@
 
       <div class="top-right">
         <!-- SITE SELECT -->
-        <select class="site-select">
+        <!-- SITE SELECT -->
+        <select
+          class="site-select"
+          [(ngModel)]="selectedSite"
+          (ngModelChange)="onSiteSelect($event)"
+        >
           <option *ngFor="let s of sites" [value]="s.siteId">
             {{ s.name }}
           </option>

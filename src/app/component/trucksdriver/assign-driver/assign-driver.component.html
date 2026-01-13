@@ -23,7 +23,7 @@
         <label class="form-label">Driver</label>
         <select class="dialog-input" formControlName="driver">
           <option value="" disabled>Select driver</option>
-          <option *ngFor="let d of driverList" [value]="d.driverName">
+          <option *ngFor="let d of driverList" [value]="d.userId">
             {{ d.driverName }}
           </option>
         </select>

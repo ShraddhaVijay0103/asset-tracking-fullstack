@@ -206,8 +206,12 @@
 
             <tbody>
               <tr *ngFor="let row of missingEquipment">
-                <td class="bold">
-                  {{ row.item && row.item !== "N/A" ? row.item : "-" }}
+                <td>
+                  {{
+                    row.equipment_Name && row.equipment_Name !== "N/A"
+                      ? row.equipment_Name
+                      : "-"
+                  }}
                 </td>
 
                 <td>

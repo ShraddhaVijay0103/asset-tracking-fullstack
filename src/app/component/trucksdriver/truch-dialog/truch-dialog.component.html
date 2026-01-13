@@ -19,7 +19,7 @@
       </div>
 
       <!-- DRIVER -->
-      <div class="form-group">
+      <!-- <div class="form-group">
         <label class="form-label">Driver</label>
         <select class="form-control dialog-input" formControlName="driver">
           <option value="" disabled>Select driver</option>
@@ -27,7 +27,7 @@
             {{ d.driverName }}
           </option>
         </select>
-      </div>
+      </div> -->
 
       <!-- SITE -->
       <div class="form-group">
@@ -36,6 +36,16 @@
           <option value="" disabled>Select site</option>
           <option *ngFor="let s of siteList" [value]="s.siteId">
             {{ s.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">RFID</label>
+        <select class="form-control dialog-input" formControlName="RfidTagId">
+          <option value="" disabled>Select RFID</option>
+          <option *ngFor="let r of rfidList" [value]="r.rfidTagId">
+            {{ r.epc }}
           </option>
         </select>
       </div>

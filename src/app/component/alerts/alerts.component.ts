@@ -62,7 +62,8 @@ export class AlertsComponent implements OnInit, AfterViewInit {
   }
 
   getAlerts() {
-    this.service.getAlertList().subscribe({
+    const siteId = sessionStorage.getItem('siteId');
+    this.service.getItem(siteId).subscribe({
       next: (res: any) => {
         let list: any[] = [];
 

@@ -59,7 +59,9 @@ export class LoginComponent {
         this.loader.hide();
 
         const token = res.token;
+        const userId = res.user.userId;
 
+        sessionStorage.setItem('userId', userId);
         // 🔐 Store token
         sessionStorage.setItem('token', token);
 

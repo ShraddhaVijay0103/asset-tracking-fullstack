@@ -20,6 +20,7 @@ export interface TruckPayload {
 })
 export class TruchDialogComponent implements OnInit {
   form!: FormGroup;
+  rfidList: any[] = [];
 
   sites = ['Dallas North', 'Dallas South', 'Carrollton', 'Plano'];
   statuses = ['IN YARD', 'ON ROUTE', 'LATE'];
@@ -36,10 +37,12 @@ export class TruchDialogComponent implements OnInit {
   ngOnInit(): void {
     this.loadTruckAndDriver();
     this.loadSites();
+    this.loadRfid();
     this.form = this.fb.group({
       truck: ['', Validators.required],
-      driver: ['', Validators.required],
+      driver: [''],
       site: ['', Validators.required],
+      RfidTagId: ['', Validators.required],
     });
   }
 
@@ -48,6 +51,7 @@ export class TruchDialogComponent implements OnInit {
       truckNumber: this.form.value.truck,
       driverName: this.form.value.driver,
       siteId: this.form.value.site,
+      RfidTagId: this.form.value.RfidTagId,
     };
 
     this.truckService.post(payload).subscribe({
@@ -106,6 +110,20 @@ export class TruchDialogComponent implements OnInit {
       error: (err) => {
         console.error(err);
         this.siteList = [];
+      },
+    });
+  }
+
+  loadRfid() {
+    var siteid = sessionStorage.getItem('siteId');
+    this.apiService.getRfid(siteid).subscribe({
+      next: (res: any) => {
+        this.rfidList = res || [];
+        console.log('RFIDs:', this.rfidList);
+      },
+      error: (err: any) => {
+        console.error(err);
+        this.rfidList = [];
       },
     });
   }

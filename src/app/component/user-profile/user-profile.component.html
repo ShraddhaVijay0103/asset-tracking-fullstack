@@ -1,7 +1,6 @@
 <div class="header bg-gradient-primary"></div>
 
 <div class="outer-card">
-  <!-- TOP BAR -->
   <div class="top-bar-card">
     <div class="table-top-bar">
       <!-- QUICK SEARCH -->
@@ -15,19 +14,17 @@
         />
       </div>
 
-      <!-- ACTION BUTTONS -->
+      <!-- ACTIONS -->
       <div class="table-actions">
         <button
           class="btn-outline-dashboard btn-sm-dashboard"
           (click)="showAdvanced = !showAdvanced"
         >
-          <mat-icon>tune</mat-icon>
-          Advanced
+          <mat-icon>tune</mat-icon> Advanced
         </button>
 
         <button class="btn-primary-dashboard" (click)="openAddModal()">
-          <mat-icon>add</mat-icon>
-          Add User
+          <mat-icon>add</mat-icon> Add User
         </button>
       </div>
     </div>
@@ -37,7 +34,6 @@
   <div class="advanced-filters" *ngIf="showAdvanced">
     <div class="filter-bar">
       <input
-        type="text"
         class="form-control filter-input"
         placeholder="Name"
         [(ngModel)]="filters.name"
@@ -107,7 +103,6 @@
           <button mat-icon-button color="primary" (click)="openFormForEdit(u)">
             <mat-icon>edit</mat-icon>
           </button>
-
           <button mat-icon-button color="warn" (click)="remove(u)">
             <mat-icon>delete</mat-icon>
           </button>
@@ -126,7 +121,6 @@
       [pageSize]="10"
       [pageSizeOptions]="[5, 10, 20, 50]"
       showFirstLastButtons
-    >
-    </mat-paginator>
+    ></mat-paginator>
   </div>
 </div>

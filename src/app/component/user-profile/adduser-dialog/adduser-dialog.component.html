@@ -1,5 +1,4 @@
 <div class="custom-dialog">
-  <!-- HEADER -->
   <div class="dialog-header">
     <h3 class="dialog-title">
       {{
@@ -12,10 +11,8 @@
     </h3>
   </div>
 
-  <!-- BODY -->
   <div class="dialog-body">
     <form [formGroup]="form" class="dialog-form">
-      <!-- Username (Full width) -->
       <div class="full">
         <mat-form-field appearance="outline" class="dialog-field">
           <mat-label>Username</mat-label>
@@ -38,9 +35,13 @@
         <input matInput type="email" formControlName="email" />
       </mat-form-field>
 
+      <!-- ✅ PHONE ERROR -->
       <mat-form-field appearance="outline" class="dialog-field">
         <mat-label>Phone Number</mat-label>
         <input matInput formControlName="mobile" />
+        <mat-error *ngIf="form.get('mobile')?.hasError('pattern')">
+          Phone number must be exactly 10 digits
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="dialog-field">
@@ -48,15 +49,23 @@
         <input matInput type="password" formControlName="password" />
       </mat-form-field>
 
+      <!-- ✅ PASSWORD MISMATCH ERROR -->
       <mat-form-field appearance="outline" class="dialog-field">
         <mat-label>Confirm Password</mat-label>
-        <input matInput type="password" formControlName="confirmPassword" />
+        <input
+          matInput
+          type="password"
+          formControlName="confirmPassword"
+          (input)="validatePasswords()"
+        />
+        <mat-error *ngIf="passwordError">
+          Password and Confirm Password do not match
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="dialog-field">
-        <mat-label>Role</mat-label>
-        <mat-select formControlName="role">
-          <mat-option value="">Select Role</mat-option>
+        <mat-label>Roles</mat-label>
+        <mat-select formControlName="roles" multiple>
           <mat-option *ngFor="let r of roles" [value]="r.roleId">
             {{ r.name }}
           </mat-option>
@@ -64,9 +73,8 @@
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="dialog-field">
-        <mat-label>Site</mat-label>
-        <mat-select formControlName="site">
-          <mat-option value="">Select Site</mat-option>
+        <mat-label>Sites</mat-label>
+        <mat-select formControlName="sites" multiple>
           <mat-option *ngFor="let s of sites" [value]="s.siteId">
             {{ s.name }}
           </mat-option>
@@ -75,10 +83,8 @@
     </form>
   </div>
 
-  <!-- FOOTER -->
   <div class="dialog-footer">
     <button class="btn-outline-dashboard" (click)="cancel()">Cancel</button>
-
     <button
       class="btn-primary-dashboard"
       (click)="save()"

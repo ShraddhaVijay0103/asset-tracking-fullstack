@@ -60,6 +60,13 @@
             </td>
           </ng-container>
 
+          <ng-container matColumnDef="RFID">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>RFID</th>
+            <td mat-cell *matCellDef="let t">
+              {{ t.rfIdTag || "-" }}
+            </td>
+          </ng-container>
+
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
           <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
         </table>

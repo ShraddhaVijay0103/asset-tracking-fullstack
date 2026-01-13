@@ -15,7 +15,12 @@ import { TruckService } from 'src/app/services/truck.service';
 })
 export class TrucksdriverComponent implements OnInit, AfterViewInit {
   /** TABLE COLUMNS (MUST MATCH HTML) */
-  displayedColumns: string[] = ['truckNumber', 'driverName', 'siteName'];
+  displayedColumns: string[] = [
+    'truckNumber',
+    'driverName',
+    'siteName',
+    'RFID',
+  ];
 
   /** MATERIAL DATA SOURCE */
   dataSource = new MatTableDataSource<any>([]);
@@ -47,7 +52,8 @@ export class TrucksdriverComponent implements OnInit, AfterViewInit {
 
   /** LOAD DATA */
   loadTrucks(): void {
-    this.truckService.getLTruckList().subscribe({
+    var siteId = sessionStorage.getItem('siteId');
+    this.truckService.getTruckList(siteId).subscribe({
       next: (res: any) => {
         console.log('Truck API response:', res);
         this.dataSource.data = res || [];

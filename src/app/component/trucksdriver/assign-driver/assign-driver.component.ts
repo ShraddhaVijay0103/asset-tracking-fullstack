@@ -71,14 +71,14 @@ export class AssignDriverComponent implements OnInit {
   // }
 
   save() {
-    const truckId = this.form.value.truck;
+    // const truckId = this.form.value.truck;
 
-    const selectedTruck = this.truckList.find(
-      (t: any) => t.truckId === truckId
-    );
+    // const selectedTruck = this.truckList.find(
+    //   (t: any) => t.truckId === truckId
+    // );
     const payload: any = {
-      truckNumber: selectedTruck.truckNumber,
-      driverName: this.form.value.driver,
+      truckId: this.form.value.truck,
+      driverId: this.form.value.driver,
       siteId: this.form.value.site,
     };
 
@@ -116,19 +116,6 @@ export class AssignDriverComponent implements OnInit {
   cancel() {
     this.dialogRef.close();
   }
-
-  // loadTruckAndDriver() {
-  //   forkJoin({
-  //     // trucks: this.truckService.getLTruckDropdownList(),
-  //     drivers: this.truckService.getDriverDropdownList(),
-  //   }).subscribe({
-  //     next: (res: any) => {
-  //       // this.truckList = res.trucks;
-  //       this.driverList = res;
-  //     },
-  //     error: (err) => console.error(err),
-  //   });
-  // }
 
   loadSites() {
     this.apiService.getSite().subscribe({

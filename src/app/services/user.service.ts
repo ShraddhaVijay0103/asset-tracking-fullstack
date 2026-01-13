@@ -12,7 +12,12 @@ export class UserService {
   constructor(private http: HttpClient, private router: Router) {}
   siteId = sessionStorage.getItem('siteId');
   saveUser(body: any) {
-    return this.http.post(`${this.apiUrl}/admin/users/${this.siteId}`, body);
+    return this.http.post(`${this.apiUrl}/admin/users`, body);
+  }
+
+  changeSite(userId: string, siteId: string) {
+    const url = `${this.apiUrl}/admin/users/SiteWiseToken/${userId}/${siteId}`;
+    return this.http.post<any>(url, {});
   }
 
   getUsers() {
@@ -20,10 +25,7 @@ export class UserService {
   }
 
   updateUser(id: string, body: any, siteid: any) {
-    return this.http.put<any>(
-      `${this.apiUrl}/admin/users/${id}/${siteid}`,
-      body
-    );
+    return this.http.put<any>(`${this.apiUrl}/admin/users/${id}`, body);
   }
 
   deleteUser(id: string) {
@@ -36,14 +38,11 @@ export class UserService {
   getRoles() {
     return this.http.get(this.apiUrl + '/Trucks/roles');
   }
+  getRfid(siteid: any) {
+    return this.http.get(`${this.apiUrl}/rfid/rfidtaglist/${siteid}`);
+  }
 
   postUserLogin(body: any) {
     return this.http.post(this.apiUrl + '/admin/users/login', body);
-  }
-  changeSite(siteId: any) {
-    return siteId;
-    this.http.post<any>('https://localhost:62582/api/auth/change-site', {
-      siteId,
-    });
   }
 }
