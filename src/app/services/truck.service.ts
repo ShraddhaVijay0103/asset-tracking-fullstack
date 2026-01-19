@@ -20,10 +20,10 @@ export class TruckService {
     return this.http.get(`${this.apiUrl}/Trucks/site/${siteId}`);
   }
 
-  getLTruckDropdownList() {
-    return this.http.get(this.apiUrl + '/Trucks/trucks');
+  getLTruckDropdownList(siteId: any) {
+    return this.http.get(`${this.apiUrl}/Trucks/${siteId}/trucks`);
   }
-  getDriverDropdownList() {
-    return this.http.get(this.apiUrl + '/Trucks/drivers');
+  getDriverDropdownList(siteId: any) {
+    return this.http.get(`${this.apiUrl}/Trucks/${siteId}/drivers`);
   }
 }

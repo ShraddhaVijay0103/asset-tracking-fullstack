@@ -49,7 +49,7 @@ export class TruchDialogComponent implements OnInit {
   save() {
     const payload: any = {
       truckNumber: this.form.value.truck,
-      driverName: this.form.value.driver,
+      // driverName: this.form.value.driver,
       siteId: this.form.value.site,
       RfidTagId: this.form.value.RfidTagId,
     };
@@ -92,7 +92,9 @@ export class TruchDialogComponent implements OnInit {
   loadTruckAndDriver() {
     forkJoin({
       // trucks: this.truckService.getLTruckDropdownList(),
-      drivers: this.truckService.getDriverDropdownList(),
+      drivers: this.truckService.getDriverDropdownList(
+        sessionStorage.getItem('siteId')
+      ),
     }).subscribe({
       next: (res: any) => {
         this.driverList = res.drivers;
@@ -128,3 +130,8 @@ export class TruchDialogComponent implements OnInit {
     });
   }
 }
+
+// 2 views are used for security purposes because they provide encapsulation of the name of the table.
+//   Data is in the virtual table, not stored permanently. Views display only selected data.
+
+// 3 To control access to rows and columns of data.

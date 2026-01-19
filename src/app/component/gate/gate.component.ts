@@ -94,7 +94,7 @@ export class GateComponent implements OnInit, AfterViewInit {
     });
   }
 
-  /* ================= HELPERS ================= */
+  /* ========================= HELPERS ================= */
 
   private mapApi(api: any[]): AlertItem[] {
     return api.map((x) => {
