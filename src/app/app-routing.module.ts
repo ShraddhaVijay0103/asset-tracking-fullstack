@@ -13,6 +13,7 @@ import { GateComponent } from './component/gate/gate.component';
 import { UserProfileComponent } from './component/user-profile/user-profile.component';
 import { TrucksdriverComponent } from './component/trucksdriver/trucksdriver.component';
 import { AuthGuard } from './auth/auth.guard';
+import { MissingReportComponent } from './component/Reports/missing-report/missing-report.component';
 //import { TruckDriverComponent } from './component/truck-driver/truck-driver.component';
 
 const routes: Routes = [
@@ -37,6 +38,7 @@ const routes: Routes = [
       { path: 'gate', component: GateComponent },
       { path: 'User', component: UserProfileComponent },
       { path: 'truck', component: TrucksdriverComponent },
+      { path: 'report', component: MissingReportComponent },
     ],
   },
 

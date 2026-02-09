@@ -10,7 +10,10 @@ import { environment } from 'src/environments/environment';
 export class DashboardService {
   apiUrl = environment.baseUrl; // e.g. https://localhost:62582/api
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
 
   getAlerts() {
     return this.http.get(`${this.apiUrl}/Alerts`);
@@ -20,22 +23,20 @@ export class DashboardService {
     return this.http.get(`${this.apiUrl}/GateEvents/live`);
   }
 
-  // ✅ Equipment Summary
   getMissingEquipmentSummary(siteId: string): Observable<any> {
     return this.http.get<any>(
-      `${this.apiUrl}/Equipment/${siteId}/missing-equipment-summary`
+      `${this.apiUrl}/Equipment/${siteId}/missing-equipment-summary`,
     );
   }
 
-  // ✅ Equipment List
   getMissingEquipment(siteId: string): Observable<any> {
     return this.http.get<any>(
-      `${this.apiUrl}/Equipment/${siteId}/missing-equipment`
+      `${this.apiUrl}/Equipment/${siteId}/missing-equipment`,
     );
   }
   getQuickAlerts(siteId: any) {
     return this.http.get<any>(
-      `${this.apiUrl}/Equipment/${siteId}/quick-alerts`
+      `${this.apiUrl}/Equipment/${siteId}/quick-alerts`,
     );
   }
 }

@@ -40,7 +40,7 @@ export class EquipmentComponent {
   equipmentList: any[] = []; // coming from API
   constructor(
     private dashboardService: DashboardService,
-    private equipmentService: EquipmentService
+    private equipmentService: EquipmentService,
   ) {}
   ngOnInit(): void {
     this.siteId = sessionStorage.getItem('siteId');
@@ -283,7 +283,7 @@ export class EquipmentComponent {
           // ✅ Update UI
           this.selectedRow.status = 'Investigating';
           this.investigationNotes = '';
-
+          this.loadMissingEquipment();
           // ✅ Close modal
           this.showInvestigationModal = false;
 

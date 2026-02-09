@@ -27,7 +27,7 @@ export class AdduserDialogComponent implements OnInit {
     private router: Router,
     private userService: UserService,
     private dialogRef: MatDialogRef<AdduserDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   ngOnInit(): void {
@@ -107,7 +107,7 @@ export class AdduserDialogComponent implements OnInit {
       this.userService.saveUser(payload).subscribe({
         next: (res) => {
           Swal.fire('User Saved Successfully', '', 'success').then(() =>
-            this.dialogRef.close(res)
+            this.dialogRef.close(res),
           );
         },
         error: () => Swal.fire('Error', 'Error saving user', 'error'),
@@ -117,7 +117,7 @@ export class AdduserDialogComponent implements OnInit {
       this.userService.updateUser(userId, payload, this.siteid).subscribe({
         next: (res) => {
           Swal.fire('User Updated Successfully', '', 'success').then(() =>
-            this.dialogRef.close(res)
+            this.dialogRef.close(res),
           );
         },
         error: () => Swal.fire('Error', 'Error updating user', 'error'),

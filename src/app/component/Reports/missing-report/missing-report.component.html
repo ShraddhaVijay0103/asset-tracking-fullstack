@@ -1,0 +1,107 @@
+<div class="page-wrap">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="search-box">
+      <mat-icon>search</mat-icon>
+      <input
+        type="text"
+        placeholder="Quick Search"
+        (input)="applyFilter($event)"
+      />
+    </div>
+
+    <div class="actions">
+      <button class="btn-outline" (click)="toggleAdvanced()">Advanced</button>
+
+      <button class="btn-primary" (click)="downloadCSV()">
+        ⬇ Download CSV
+      </button>
+    </div>
+  </div>
+
+  <div class="advanced-panel" *ngIf="showAdvanced">
+    <div class="adv-row">
+      <div class="adv-field">
+        <mat-form-field appearance="outline">
+          <mat-label>Select Date</mat-label>
+          <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="adv-actions">
+        <button class="btn-apply" (click)="applyDateFilter()">
+          Apply Filter
+        </button>
+
+        <button class="btn-clear" (click)="clearDateFilter()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+
+  <div class="card" style="margin-top: 3px">
+    <table mat-table [dataSource]="dataSource" matSort>
+      <ng-container matColumnDef="truck">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>TRUCK</th>
+        <td mat-cell *matCellDef="let r">{{ r.truckNumber }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="driver">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>DRIVER</th>
+        <td mat-cell *matCellDef="let r">{{ r.driver }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="equipment">
+        <th mat-header-cell *matHeaderCellDef>EQUIPMENT</th>
+        <td mat-cell *matCellDef="let r">{{ r.equipment }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef>TYPE</th>
+        <td mat-cell *matCellDef="let r">{{ r.equipmentType }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="time">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>TIME</th>
+        <td mat-cell *matCellDef="let r">
+          {{ r.missingDetectedTime | date: "short" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="missing">
+        <th mat-header-cell *matHeaderCellDef>MISSING</th>
+        <td mat-cell *matCellDef="let r">
+          <span class="badge missing">{{ r.missingStatus }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="recovered">
+        <th mat-header-cell *matHeaderCellDef>RECOVERED</th>
+        <td mat-cell *matCellDef="let r">
+          <span
+            class="badge"
+            [ngClass]="r.recoveredStatus == 'Yes' ? 'ok' : 'bad'"
+          >
+            {{ r.recoveredStatus }}
+          </span>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    <mat-paginator
+      [pageSize]="10"
+      [pageSizeOptions]="[5, 10, 25, 50]"
+      showFirstLastButtons
+    >
+    </mat-paginator>
+  </div>
+</div>

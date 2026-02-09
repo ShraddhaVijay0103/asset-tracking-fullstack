@@ -10,7 +10,10 @@ import { environment } from 'src/environments/environment';
 export class EquipmentService {
   apiUrl = environment.baseUrl;
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
 
   getAlerts() {
     return this.http.get(this.apiUrl + 'Alerts');
@@ -45,7 +48,7 @@ export class EquipmentService {
   updateMissingEquipmentInvestigation(siteId: string, payload: any) {
     return this.http.put(
       `${this.apiUrl}/Equipment/${siteId}/missing-equipment-investigation`,
-      payload
+      payload,
     );
   }
 

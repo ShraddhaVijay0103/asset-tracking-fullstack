@@ -31,8 +31,12 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { TrucksdriverComponent } from './component/trucksdriver/trucksdriver.component';
 import { AssignDriverComponent } from './component/trucksdriver/assign-driver/assign-driver.component';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
+import { MatNativeDateModule } from '@angular/material/core';
 
 import { MatSortModule } from '@angular/material/sort';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MissingReportComponent } from './component/Reports/missing-report/missing-report.component';
+import { FilterPipe } from './pipes/filter.pipe';
 @NgModule({
   declarations: [
     AppComponent,
@@ -49,6 +53,8 @@ import { MatSortModule } from '@angular/material/sort';
     AdduserDialogComponent,
     UserProfileComponent,
     AssignDriverComponent,
+    MissingReportComponent,
+    FilterPipe,
   ],
   imports: [
     MatCardModule,
@@ -71,6 +77,8 @@ import { MatSortModule } from '@angular/material/sort';
     MatSelectModule,
     MatDialogModule,
     MatSortModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
   ],
   providers: [
     {
